@@ -1,0 +1,5 @@
+application_id,application_type,study_protocol,ethics_committee_approval,informed_consent,insurance,dsmb,case_record_form
+CT-IND-001,Clinical Trial,Yes,Yes,Yes,Yes,No,Yes
+CT-IND-002,Clinical Trial,Yes,No,Yes,No,No,Yes
+CT-IND-003,Clinical Trial,Yes,Yes,Yes,Yes,Yes,Yes
+CT-IND-004,Clinical Trial,No,No,Yes,No,No,No

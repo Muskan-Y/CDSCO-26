@@ -1,0 +1,3 @@
+patient_id	patient_name	age	gender	aadhaar	phone	diagnosis	hospital	sae_outcome
+C1123	Ramesh Kumar	43	M	4821-9911-2233	9876543210	Cardiac Arrest	AIIMS Delhi	Death
+C1124	Sita Devi	29	F	7912-8822-6633	9123456780	Anaphylaxis	CMC Vellore	Recovered

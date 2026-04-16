@@ -1,0 +1,185 @@
+.app {
+  font-family: "Inter", sans-serif;
+  padding: 40px;
+  background: #f9fafb;
+}
+
+body {
+  background: linear-gradient(180deg, #ecfdf5, #ffffff);
+  font-family: "Inter", sans-serif;
+  color: #1f2937;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.hero p {
+  color: #555;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+}
+
+.card.active {
+  border-left: 6px solid var(--primary);
+}
+
+/* .card {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.card.active {
+  border: 2px solid #2563eb;
+} */
+
+:root {
+  --primary: #0f766e;     /* deep green */
+  --secondary: #ecfdf5;   /* light green background */
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --success: #16a34a;
+  --card-bg: #ffffff;
+}
+
+.output {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+
+.token {
+  background: yellow;
+  color: black;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #115e59;
+}
+
+.badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.token {
+  background: #fde68a;
+  color: #92400e;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ===== Severity Badges ===== */
+.severity-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-left: 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.severity-fatal {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.severity-serious {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.severity-non-serious {
+  background-color: #dcfce7;
+  color: #166534;
+}s
+
+.output {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.token {
+  background: #fde68a;
+  color: #92400e;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  width: 200px;
+  text-align: center;
+}

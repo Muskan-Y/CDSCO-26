@@ -1,0 +1,11 @@
+narrative,final_severity,final_priority
+Patient admitted to ICU after severe allergic reaction,Serious,Expedited
+Subject expired following cardiac arrest,Fatal,Immediate
+Mild headache reported after dosing,Non-serious,Routine
+Hospitalisation required due to anaphylaxis,Serious,Expedited
+Patient death reported within 24 hours,Fatal,Immediate
+Transient fever observed,Non-serious,Routine
+ICU admission due to respiratory distress,Serious,Expedited
+Recovered without intervention,Non-serious,Routine
+Fatal outcome after study drug administration,Fatal,Immediate
+Admitted for observation overnight,Serious,Expedited
