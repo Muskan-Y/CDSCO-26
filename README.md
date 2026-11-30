@@ -1,70 +1,270 @@
-# Getting Started with Create React App
+# CDSCO AI Regulatory Intelligence Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack platform for anonymising CDSCO regulatory documents, processing clinical narratives, analysing compliance completeness, summarising meeting records, and prioritising adverse event reports.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Data anonymisation for PII and PHI
+- Aadhaar, phone, name, date, diagnosis, and hospital redaction
+- CSV row anonymisation
+- SUGAM application checklist analysis
+- SAE adverse event severity classification
+- Meeting decision and action-item extraction
+- Clinical application completeness checks
+- CSV processing and duplicate detection
+- Stage-2 ML evaluation and live metrics
+- Regulatory compliance dashboards
+- Audit logging
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React
+- Axios
+- Chart.js
+- jsPDF
 
-### `npm test`
+### Backend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Python
+- FastAPI
+- Pydantic
+- Pandas
+- spaCy
+- scikit-learn
+- Uvicorn
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```text
+cdsco-anonymiser/
+├── backend/
+│   ├── app/
+│   │   ├── anonymizer/
+│   │   ├── compliance/
+│   │   ├── stage2/
+│   │   ├── summariser/
+│   │   ├── utils/
+│   │   └── main.py
+│   ├── models/
+│   ├── requirements.txt
+│   └── audit.log
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+├── LICENSE
+└── README.md
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Python 3.10 or newer
+- Node.js 18 or newer
+- npm
+- Git
 
-### `npm run eject`
+## Installation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Clone the Repository
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```powershell
+git clone https://github.com/Muskan-Y/CDSCO-26.git
+cd CDSCO-26
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Create a Python Virtual Environment
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-## Learn More
+For Command Prompt:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bat
+venv\Scripts\activate.bat
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 3. Install Backend Dependencies
 
-### Code Splitting
+```powershell
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 4. Install Frontend Dependencies
 
-### Analyzing the Bundle Size
+Open another terminal:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```powershell
+cd frontend
+npm install
+```
 
-### Making a Progressive Web App
+## Running the Application
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Start the Backend
 
-### Advanced Configuration
+From the backend directory:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```powershell
+.\venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+```
 
-### Deployment
+The backend API will run at:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```text
+http://127.0.0.1:8000
+```
 
-### `npm run build` fails to minify
+FastAPI documentation:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Start the Frontend
+
+From the frontend directory:
+
+```powershell
+npm start
+```
+
+The frontend will run at:
+
+```text
+http://localhost:3000
+```
+
+## Available Workflows
+
+### Text Anonymisation
+
+Masks Aadhaar numbers, phone numbers, dates, person names, diagnoses, hospitals, and other detected entities.
+
+### SUGAM Checklist
+
+Checks whether required clinical trial or bioequivalence application documents are available and calculates checklist completion.
+
+### SAE Summary
+
+Analyses adverse event narratives and identifies:
+
+- Fatal events
+- Serious events
+- Non-serious events
+- Regulatory priority
+- Possible outcome
+
+### Meeting Summary
+
+Extracts:
+
+- Decisions
+- Approvals
+- Rejections
+- Deferrals
+- Action items
+- Follow-up tasks
+
+### Completeness Check
+
+Checks regulatory application text for mandatory sections and reports present and missing fields.
+
+### CSV Processing
+
+Upload CSV files for:
+
+- Anonymisation
+- SAE severity processing
+- SUGAM checklist processing
+- Meeting summary processing
+- Completeness checks
+- Duplicate detection
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/anonymise` | Anonymise text |
+| POST | `/anonymise/csv-upload` | Anonymise CSV rows |
+| POST | `/summarise/sae` | Summarise an SAE narrative |
+| POST | `/summarise/sugam` | Process a SUGAM application |
+| POST | `/summarise/meeting` | Extract meeting decisions |
+| POST | `/compliance/completeness` | Check document completeness |
+| POST | `/compliance/compare` | Compare two text documents |
+| POST | `/compliance/csv-compare` | Compare two CSV files |
+| POST | `/process/csv` | Process CSV data by feature |
+| POST | `/stage2/live` | Run live Stage-2 inference |
+| GET | `/stage2/evaluation` | Retrieve model evaluation metrics |
+
+## Testing
+
+Run backend tests:
+
+```powershell
+cd backend
+pytest
+```
+
+Run frontend tests:
+
+```powershell
+cd frontend
+npm test
+```
+
+## Data Privacy
+
+The application is intended for anonymising sensitive data, but the accuracy of anonymisation must be validated before production use.
+
+Before processing real patient data:
+
+- Verify detected entities manually
+- Test against representative datasets
+- Encrypt stored databases
+- Restrict API access
+- Secure audit logs
+- Follow applicable healthcare and data protection regulations
+- Avoid retaining unnecessary identifiable information
+
+## Sensitive Files
+
+The repository ignores runtime and sensitive files such as:
+
+- `.env`
+- `*.log`
+- `*.db`
+- `*.sqlite`
+- `audit.log`
+- `token_vault.db`
+- `node_modules`
+- Python virtual environments
+
+## Building the Frontend
+
+Create a production build:
+
+```powershell
+cd frontend
+npm run build
+```
+
+The generated files are placed in:
+
+```text
+frontend/build
+```
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Author
+
+Muskan Yadav
