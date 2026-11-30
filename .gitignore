@@ -1,0 +1,61 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ===== Runtime artefacts (may contain sensitive data) =====
+*.log
+backend/audit.log
+backend/token_vault.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Scratch / temp scripts
+backend/tmp_*.py
+tmp/
+temp/
+
+# ===== Environment / secrets =====
+.env
+.env.*
+!.env.example
+
+# ===== Node / frontend =====
+node_modules/
+
+# ===== Editors / OS =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local settings
+.claude/settings.local.json
